@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPI Payment</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #f2f2f2, #e0f7fa);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      max-width: 500px;
+      background: #ffffff;
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    h2 {
+      color: #007bff; /* blue heading */
+      margin-bottom: 25px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .option {
+      display: block;
+      margin: 12px 0;
+      padding: 14px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .option:hover {
+      background: #f0f8ff;
+      border-color: #007bff;
+    }
+
+    input[type="radio"] {
+      display: none; /* hide default radio */
+    }
+
+    input[type="radio"]:checked + span {
+      color: #fff;
+      font-weight: bold;
+      background: #007bff;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #2e7d32;
+      background: #e8f5e9;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #c8e6c9;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background: #388e3c;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💳 UPI Payment</h2>
+    <form action="" method="post">
+      {% csrf_token %}
+      <p>Please select one option:</p>
+
+      <label class="option">
+        <input type="radio" name="choice" value="google_pay">
+        <span style="color:#34a853;">Google Pay</span>
+      </label>
+
+      <label class="option">
+        <input type="radio" name="choice" value="phone_pay">
+        <span style="color:#ff9900;">Phone Pay</span>
+      </label>
+
+      <label class="option">
+        <input type="radio" name="choice" value="others">
+        <span style="color:#6f42c1;">Others</span>
+      </label>
+
+      <div class="total">
+        💰 Total Price: <strong>${{ total }}</strong>
+      </div>
+
+      <button class="btn">Proceed to Pay</button>
+    </form>
+  </div>
+</body>
+</html>
